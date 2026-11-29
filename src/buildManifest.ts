@@ -75,7 +75,7 @@ export async function buildFromManifest(workspaceRoot: vscode.Uri): Promise<void
       const gzipped = zlib.gzipSync(sourceData);
 
       // Wrap asset in conditional compile macro if defined
-      if (item.macro) cppContent += `#if defined(${item.macro})\n`;
+      if (item.macro) cppContent += `#if ${item.macro}\n`;
 
       cppContent += `// File: ${item.src}, Size: ${gzipped.length}\n`;
 

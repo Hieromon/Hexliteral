@@ -34,7 +34,7 @@ By **right-clicking `hexliteral.json` in the Explorer** or invoking it from the 
 *   **C++ Structure Optimization**: Automatic insertion of include guards (`#ifndef`), required `#include` directives, and `using namespace` declarations.
 *   **Source File Traceability**: Automatic insertion of comments indicating the original file name and uncompressed file size (`Size: ...`).
 *   **Variable Naming & Namespaces**: Direct mapping of C++ scope-compliant variable names, such as `Content::VarName`.
-*   **Conditional Compilation**: Seamless embedding of conditional compile blocks (`#if defined(...)`) for specific resources.
+*   **Conditional Compilation**: Seamless embedding of conditional compile blocks (`#if macro_expression`) for specific resources.
 *   **Robust Development Support**: A safety mechanism that automatically creates backups (files with a `~` suffix) before overwriting existing generated headers.
 
 ## Flexible & Robust Format Tuning with JSON Schema
@@ -80,7 +80,7 @@ Each object in the `items` array defines a single input file and how it should b
 | :--- | :--- | :--- | :--- |
 | `src` | String | Yes | Relative path of the source input file to convert. |
 | `var` | String | Yes | Variable name (array name) defined in C++. Scope specifications like `Namespace::VarName` are supported. |
-| `macro` | String | No | If specified, wraps this entire asset within a `#if defined(MACRO_NAME)` to `#endif` block for conditional compilation. |
+| `macro` | String | No | If specified, wraps this entire asset within a `#if macro` to `#endif` block for conditional compilation. |
 | `emitSizeMacro`| Boolean| No | Overrides the global `emitSizeMacro` setting for this specific asset only. Useful when you need a size macro for only certain resources. |
 
 **Example (`hexliteral.json`)**
@@ -105,7 +105,7 @@ Each object in the `items` array defines a single input file and how it should b
         {
           "src": "extras/js/AutoConnectContentScriptOTA.js",
           "var": "Content::AutoConnectContentScriptOTA",
-          "macro": "AUTOCONNECT_ENABLE_UPDATE",
+          "macro": "AUTOCONNECT_ENABLE_UPDATE == 1",
           "emitSizeMacro": true
         }
       ]
